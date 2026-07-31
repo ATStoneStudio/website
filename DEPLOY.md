@@ -13,7 +13,7 @@ All contact links are generated from `build.py`. The numbers are placeholders:
 2. Run `python3 build.py` (only stdlib needed) — regenerates every page.
 
 No Python handy? Find-and-replace across all .html files:
-`923000000000` → your WhatsApp number, `+923000000000` → your dial number.
+`923122121257` → your WhatsApp number, `+923122121257` → your dial number.
 
 ## Deploy to Cloudflare Pages (recommended, free)
 

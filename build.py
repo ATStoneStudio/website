@@ -283,6 +283,6 @@ print()
 print('== CONFIG CHECK ==')
 print('WhatsApp :', CONFIG['wa'])
 print('Phone    :', CONFIG['tel'])
-if CONFIG['wa'] == '923000000000':
+if CONFIG['wa'] == '923122121257':
     print('!! WARNING: WhatsApp is still the PLACEHOLDER number — edit CONFIG and re-run')
 print('Rebuilt into:', ROOT)
