@@ -103,7 +103,7 @@ def shell(title, desc, body, canon, extra_head='', og_img=None, preload=None):
 <meta property="og:image" content="{og_img or CONFIG['domain']+'/img/silver-wave-marble-hero.jpg'}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
-{f'<link rel="preload" as="image" href="{preload}" type="image/webp">' if preload else ''}\n<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">\n<link rel="apple-touch-icon" href="/img/favicon-512.png">\n<link rel="stylesheet" href="/css/site.css">
+{f'<link rel="preload" as="image" href="{preload}" type="image/webp">' if preload else ''}\n<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">\n<link rel="apple-touch-icon" href="/img/favicon-512.png">\n<link rel="stylesheet" href="/css/site.css">\n<noscript><style>#grid .slab figure img{{opacity:1!important}}</style></noscript>
 {extra_head}
 </head>
 <body>
