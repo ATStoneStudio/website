@@ -4,7 +4,7 @@ Edit MATERIALS / CONFIG, run `python3 build.py`, deploy the /deploy folder.
 """
 import json, os, html
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = '/home/claude/deploy'
 
 CONFIG = {
   'domain'  : 'https://www.atstonestudio.com',
