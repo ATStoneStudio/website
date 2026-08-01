@@ -4,7 +4,8 @@ Edit MATERIALS / CONFIG, run `python3 build.py`, deploy the /deploy folder.
 """
 import json, os, html
 
-ROOT = '/home/claude/deploy'
+# Writes output next to this file, wherever it lives.
+ROOT = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG = {
   'domain'  : 'https://www.atstonestudio.com',
@@ -338,6 +339,7 @@ open(f'{ROOT}/sitemap.xml','w').write(
 open(f'{ROOT}/robots.txt','w').write(f"User-agent: *\nAllow: /\nSitemap: {CONFIG['domain']}/sitemap.xml\n")
 open(f'{ROOT}/_headers','w').write(
 """/*
+  Cache-Control: no-cache
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -1,3 +1,4 @@
+
 :root{
   --ink:#101216; --ink-2:#171A1F; --ink-3:#1F232A;
   --paper:#EFECE6; --mist:#9A968D; --hair:rgba(239,236,230,.13);
@@ -406,3 +407,10 @@ nav.solid{border-bottom-color:rgba(200,155,60,.35)}
    identical under every filter */
 .req-card{grid-column:1/-1;min-height:0;padding:56px 24px}
 .req-card .req-in{max-width:52ch}
+
+/* ============ v3.3 — curated grid: View All ============ */
+.viewall{display:block;margin:40px auto 0;padding:16px 42px;background:none;
+  border:1px solid var(--gold-b);color:var(--gold-a);font-family:var(--b);
+  font-size:.75rem;letter-spacing:.17em;text-transform:uppercase;font-weight:500;
+  cursor:pointer;transition:.35s var(--ease)}
+.viewall:hover{background:var(--grad-gold);color:#14110A;border-color:transparent}
