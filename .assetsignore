@@ -1,0 +1,6 @@
+build.py
+wrangler.jsonc
+.assetsignore
+DEPLOY.md
+.gitignore
+.github/
