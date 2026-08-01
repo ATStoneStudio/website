@@ -183,7 +183,14 @@ request_card = f"""<a class="slab req-card" data-cat="req" href="{WA('Hi ATStone
     </div>
   </a>"""
 
-cards = '\n'.join(card(m) for m in MATERIALS) + request_card
+more_tile = """<a class="slab more-card" id="moretile" href="/collection/">
+    <div class="more-in">
+      <span class="micro">The full library</span>
+      <b id="moretile-label">View all</b>
+      <svg class="icon"><use href="#i-ar"/></svg>
+    </div></a>"""
+
+cards = '\n'.join(card(m) for m in MATERIALS) + more_tile + request_card
 _seen=[]; 
 for _m in MATERIALS:
     if _m.get('cat')=='terr': continue
@@ -326,13 +333,44 @@ for m in MATERIALS:
       body, f"{CONFIG['domain']}/collection/{m['slug']}/",
       extra_head=f'<script type="application/ld+json">{ld}</script>', og_img=f"{CONFIG['domain']}/img/{m['img']}-large.jpg"))
 
+
+# ---------------- collection listing pages ----------------
+def listing_page(cat_id, path, title, blurb):
+    items = [m for m in MATERIALS if cat_id is None or m.get('cat')==cat_id]
+    chip_links = '<a class="chip%s" href="/collection/">All materials</a>' % (' on' if cat_id is None else '')
+    for c in CATEGORIES:
+        chip_links += '<a class="chip%s" href="/collection/family/%s/">%s</a>' % (
+            ' on' if c['id']==cat_id else '', c['id'], c['name'])
+    body = f"""
+<main class="wrap detail listing">
+  <div class="crumb micro"><a href="/">Home</a> / <a href="/collection/">Collection</a>{' / '+title if cat_id else ''}</div>
+  <span class="micro">{'The collection' if cat_id is None else 'Family'}</span>
+  <h1 class="dname">{title}</h1>
+  <p class="lede">{blurb} <b style="color:var(--gold-a)">{len(items)} material{'s' if len(items)!=1 else ''}.</b></p>
+  <div class="chips" style="position:static;background:none">{chip_links}</div>
+  <div class="grid">{''.join(card(m) for m in items)}{request_card if cat_id is None else ''}</div>
+</main>"""
+    d = f'{ROOT}{path}'
+    os.makedirs(d, exist_ok=True)
+    open(f'{d}/index.html','w').write(shell(
+        f"{title} — ATStoneStudio Collection",
+        f"{blurb} Browse {len(items)} materials, held by lot in Karachi.",
+        body, f"{CONFIG['domain']}{path}/".replace('//','/').replace(':/','://')))
+
+listing_page(None, '/collection', 'Every material we hold.',
+    'Marble, travertine and terrazzo — the complete library, each one sampled in your hand before you commit.')
+for c in CATEGORIES:
+    listing_page(c['id'], f"/collection/family/{c['id']}", c['name'], c['blurb'])
+
 # ---------------- 404, sitemap, robots, headers ----------------
 open(f'{ROOT}/404.html','w').write(shell('Page not found — ATStoneStudio','This page does not exist.',
   '<main class="wrap detail" style="text-align:center"><h1 class="dname" style="margin-top:40px">Nothing here.</h1>'
   '<p class="lede" style="margin:20px auto 40px">The page you were after has moved or never existed.</p>'
   '<a class="btn gold" href="/">Back to the collection</a></main>', CONFIG['domain']+'/404'))
 
-urls = [CONFIG['domain']+'/'] + [f"{CONFIG['domain']}/collection/{m['slug']}/" for m in MATERIALS]
+urls = [CONFIG['domain']+'/', CONFIG['domain']+'/collection/'] \
+     + [f"{CONFIG['domain']}/collection/family/{c['id']}/" for c in CATEGORIES] \
+     + [f"{CONFIG['domain']}/collection/{m['slug']}/" for m in MATERIALS]
 open(f'{ROOT}/sitemap.xml','w').write(
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + '\n'.join(f'  <url><loc>{u}</loc></url>' for u in urls) + '\n</urlset>')

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.atstonestudio.com/</loc></url>
+  <url><loc>https://www.atstonestudio.com/collection/</loc></url>
+  <url><loc>https://www.atstonestudio.com/collection/family/white/</loc></url>
+  <url><loc>https://www.atstonestudio.com/collection/family/dark/</loc></url>
+  <url><loc>https://www.atstonestudio.com/collection/family/warm/</loc></url>
+  <url><loc>https://www.atstonestudio.com/collection/family/trav/</loc></url>
+  <url><loc>https://www.atstonestudio.com/collection/family/terr/</loc></url>
   <url><loc>https://www.atstonestudio.com/collection/new-york-lilac/</loc></url>
   <url><loc>https://www.atstonestudio.com/collection/silver-portoro/</loc></url>
   <url><loc>https://www.atstonestudio.com/collection/emperador-dark/</loc></url>

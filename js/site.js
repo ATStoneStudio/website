@@ -16,40 +16,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const LIMIT = 8;
     const chips = document.querySelectorAll('.chip');
     const slabs = [...grid.querySelectorAll('.slab')];
-    let expanded = false;
 
-    const btn = document.createElement('button');
-    btn.className = 'viewall';
-    grid.after(btn);
-    btn.addEventListener('click', () => { expanded = true; apply(current()); });
-
-    function current() {
-      const on = document.querySelector('.chip.on');
-      return on ? on.dataset.cat : 'all';
-    }
+    const more = document.getElementById('moretile');
+    const products = slabs.filter(s => !s.classList.contains('req-card') && !s.classList.contains('more-card'));
+    const req = grid.querySelector('.req-card');
 
     function apply(cat) {
-      const match = slabs.filter(s => cat === 'all' || s.dataset.cat === cat);
+      const match = products.filter(s => cat === 'all' || s.dataset.cat === cat);
       let shown = 0;
-      slabs.forEach(s => {
-        const isMatch = match.includes(s);
-        const isReq = s.classList.contains('req-card');
-        // the request band never counts against the limit and always trails
-        const visible = isMatch && (expanded || isReq || shown < LIMIT);
-        if (visible && isMatch && !isReq) shown++;
+      products.forEach(s => {
+        const visible = match.includes(s) && shown < LIMIT;
+        if (visible) shown++;
         s.classList.toggle('hide', !visible);
         if (visible) { s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
       });
-      const total = match.filter(s => !s.classList.contains('req-card')).length;
-      const hidden = expanded ? 0 : Math.max(0, total - LIMIT);
-      btn.style.display = hidden > 0 ? '' : 'none';
-      btn.textContent = `View all ${total} materials`;
+      if (more) {
+        const over = match.length > LIMIT;
+        more.classList.toggle('hide', !over);
+        if (over) {
+          more.href = cat === 'all' ? '/collection/' : `/collection/family/${cat}/`;
+          more.querySelector('#moretile-label').textContent = `View all ${match.length}`;
+        }
+      }
+      if (req) req.classList.toggle('hide', !(cat === 'all' || cat === 'req'));
     }
 
     chips.forEach(ch => ch.addEventListener('click', () => {
       chips.forEach(c => c.classList.remove('on'));
       ch.classList.add('on');
-      expanded = false;               // each family starts curated again
       apply(ch.dataset.cat);
     }));
 

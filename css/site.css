@@ -414,3 +414,18 @@ nav.solid{border-bottom-color:rgba(200,155,60,.35)}
   font-size:.75rem;letter-spacing:.17em;text-transform:uppercase;font-weight:500;
   cursor:pointer;transition:.35s var(--ease)}
 .viewall:hover{background:var(--grad-gold);color:#14110A;border-color:transparent}
+
+/* ============ v3.4 — in-grid View All tile + listing pages ============ */
+.more-card{display:grid;place-items:center;aspect-ratio:4/5;background:var(--ink-2);
+  border:1px solid var(--hair);text-align:center;transition:.35s var(--ease)}
+.more-card .more-in{display:grid;gap:14px;justify-items:center;padding:24px}
+.more-card b{font-family:var(--d);font-weight:400;font-size:1.7rem;line-height:1.1;
+  background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent}
+.more-card .icon{width:22px;height:22px;color:var(--gold-b);transition:transform .35s var(--ease)}
+.more-card:hover{border-color:var(--gold-b);background:var(--ink-3)}
+.more-card:hover .icon{transform:translateX(6px)}
+.listing{padding-top:130px}
+.listing .grid{margin-top:44px}
+.listing .chips{margin-top:34px;padding:0}
+.viewall{display:none}
