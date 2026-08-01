@@ -1,4 +1,3 @@
-
 :root{
   --ink:#101216; --ink-2:#171A1F; --ink-3:#1F232A;
   --paper:#EFECE6; --mist:#9A968D; --hair:rgba(239,236,230,.13);
@@ -359,3 +358,51 @@ nav.solid{border-bottom:1px solid rgba(200,155,60,.35)}
 /* gentle image entrance */
 .grid .slab figure img{opacity:0;transition:opacity .6s ease,transform 1.1s var(--ease)}
 .grid .slab figure img.ok{opacity:1}
+
+/* ============ v3.2 — cosmetic audit fixes (SS01–SS09) ============ */
+
+/* SS01 + ghost-bleed in SS03/SS07: nav is now ALWAYS solid and opaque.
+   The old translucent gradient let scrolled content show through, which read
+   as "not fixed". Links promoted for prominence. */
+nav, nav.solid{
+  background:var(--ink);
+  border-bottom:1px solid var(--hair);
+  backdrop-filter:none;
+  padding:16px var(--gut);
+}
+nav.solid{border-bottom-color:rgba(200,155,60,.35)}
+.navlinks a{color:#D6D2CB;font-size:.8rem;font-weight:500}
+.navlinks a:hover{color:var(--gold-a)}
+
+/* SS02/SS03: hover on the gold WhatsApp button went transparent.
+   Root cause: the v2 rule set background:transparent on hover and the v3
+   override never redeclared background, so v2's value survived the cascade. */
+.btn.solid-gold:hover{
+  background:var(--grad-gold);
+  filter:brightness(1.1);
+  transform:translateY(-2px);
+  color:#14110A;
+  border:none;
+}
+
+/* SS04: breathing room between the stats band and THE COLLECTION */
+#collection{padding-top:clamp(110px,15vh,190px)}
+
+/* SS06: How-it-works no longer hugs the section above */
+#process{padding-top:clamp(110px,15vh,190px)}
+.eyebrow{margin-bottom:38px}
+.steps{margin-top:64px}
+
+/* SS07: CTA buttons never sit flush against the text above them */
+.craft .btn{margin-top:36px}
+.band .btn, .band .chans{margin-top:44px}
+
+/* SS05 + SS09: kill the grey dead-zones.
+   The grid's hairline background showed wherever the last row didn't fill.
+   Grout lines now come from per-card outlines; empty area = page ink. */
+.grid, .relgrid{background:transparent;gap:2px}
+.grid .slab, .relgrid .slab{box-shadow:0 0 0 1px var(--hair)}
+/* and the request card becomes a full-width band — no orphan cell,
+   identical under every filter */
+.req-card{grid-column:1/-1;min-height:0;padding:56px 24px}
+.req-card .req-in{max-width:52ch}
