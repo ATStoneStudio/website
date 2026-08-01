@@ -4,3 +4,5 @@ wrangler.jsonc
 DEPLOY.md
 .gitignore
 .github/
+.git/
+.DS_Store
