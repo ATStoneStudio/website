@@ -319,7 +319,7 @@ for m in MATERIALS:
 <main class="wrap detail">
   <div class="crumb micro"><a href="/">Home</a> / <a href="/#collection">Collection</a> / {m['name']}</div>
   <div class="detail-grid">
-    <figure class="rev in">{pic(m['img'], m['name']+' '+m['stone'].lower()+' slab, large view', '', True, False)}</figure>
+    <figure class="rev in">{pic(m['img']+'-studio', m['name']+' '+m['stone'].lower()+' slab on studio backdrop', '', False, False)}</figure>
     <div class="rev in">
       <span class="micro">{m['stone']}</span>
       <h1 class="dname">{m['name']}</h1>
