@@ -63,6 +63,10 @@ _TERR_FAMS = {
 _TERR_CODES = ['ATW-1002','ATW-1003','ATW-1006','ATW-1007','ATW-1009','ATW-1010',
  'ATG-2001','ATG-2004','ATG-2007','ATG-2009','ATY-3001','ATY-3002',
  'ATR-4001','ATR-4002','ATMG-5001','ATMG-5004','ATB-6001']
+# Paused pending clean vendor photography (catalogue source too watermarked
+# to clean fully). To re-enable a code: remove it from this list and rebuild.
+_TERR_DISABLED = ['ATW-1006','ATG-2001','ATG-2009','ATB-6001']
+_TERR_CODES = [c for c in _TERR_CODES if c not in _TERR_DISABLED]
 for _c in _TERR_CODES:
     _fam = _c.split('-')[0]
     _fname, _fdesc, _fuse = _TERR_FAMS[_fam]
