@@ -429,3 +429,54 @@ nav.solid{border-bottom-color:rgba(200,155,60,.35)}
 .listing .grid{margin-top:44px}
 .listing .chips{margin-top:34px;padding:0}
 .viewall{display:none}
+
+/* ============ v3.5 — mobile: navigation + hero + touch polish ============ */
+
+/* hamburger (hidden on desktop) */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:1px solid var(--hair);
+  padding:12px 11px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--gold-a);transition:.3s var(--ease)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mnav{position:fixed;inset:0 0 auto 0;top:0;padding:96px var(--gut) 34px;background:var(--ink);
+  z-index:60;border-bottom:1px solid rgba(200,155,60,.35);
+  transform:translateY(-105%);transition:transform .45s var(--ease);display:grid;gap:4px}
+.mnav.open{transform:none}
+.mnav a{font-family:var(--d);font-size:1.6rem;padding:12px 0;border-bottom:1px solid var(--hair);color:var(--paper)}
+.mnav a:active{color:var(--gold-a)}
+.mnav-cta{display:grid;gap:10px;margin-top:22px}
+.mnav-cta .btn{justify-content:center}
+
+@media(max-width:960px){
+  .burger{display:flex}
+  nav{z-index:70}
+}
+@media(max-width:560px){
+  .navcta .btn.sm:first-child{display:none}   /* Call lives in menu + bottom bar; declutter */
+}
+
+/* hero: never clip — grow and scroll instead */
+.hero{height:auto;min-height:100svh;padding-top:110px}
+.hero h1{font-size:clamp(2.5rem,8.4vw,7.6rem)}
+@media(max-width:560px){
+  .hero-in{padding-bottom:40px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{justify-content:center}
+  .trust{gap:10px 18px;font-size:.78rem}
+}
+
+/* touch targets & stacked CTAs on small screens */
+@media(max-width:560px){
+  .acts{flex-direction:column;align-items:stretch}
+  .acts .btn{justify-content:center}
+  .chans{flex-direction:column}
+  .chan{width:100%;min-width:0}
+  .brand{font-size:1.2rem}
+  .brand-mark{width:24px}
+  h2{font-size:clamp(1.9rem,7.5vw,2.6rem)}
+  .marq span{font-size:1.15rem}
+  .stats .stat{padding:28px 22px}
+  .dname{font-size:clamp(2rem,9vw,2.8rem)}
+}

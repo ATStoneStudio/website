@@ -122,8 +122,20 @@ def shell(title, desc, body, canon, extra_head='', og_img=None, preload=None):
   <div class="navcta">
     <a class="btn sm" href="{TEL}"><svg class="icon"><use href="#i-tel"/></svg><span>Call</span></a>
     <a class="btn sm solid-gold" href="{GREET}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="mnav" id="mnav">
+  <a href="/#collection">Collection</a>
+  <a href="/#cut">Cut &amp; finish</a>
+  <a href="/#process">How it works</a>
+  <a href="/#craft">Handicraft</a>
+  <a href="/collection/">The full library</a>
+  <div class="mnav-cta">
+    <a class="btn solid-gold" href="{GREET}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp us</a>
+    <a class="btn" href="{TEL}"><svg class="icon"><use href="#i-tel"/></svg>Call the studio</a>
+  </div>
+</div>
 {body}
 <footer>
   <div class="wrap">

@@ -70,3 +70,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }), { threshold: .6 });
   document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
 });
+
+/* v3.5: mobile menu */
+document.addEventListener('DOMContentLoaded', () => {
+  const burger = document.getElementById('burger');
+  const mnav = document.getElementById('mnav');
+  if (!burger || !mnav) return;
+  const set = open => {
+    burger.setAttribute('aria-expanded', open);
+    mnav.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+});
