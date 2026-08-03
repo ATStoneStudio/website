@@ -20,6 +20,7 @@ CATEGORIES = [
  dict(id='dark',   name='Black & Charcoal',      blurb='Statement darks. Islands, feature walls, the surface everything defers to.'),
  dict(id='warm',   name='Warm & Brown Marble',   blurb='Chocolate, tan and timber-grain — the warm side of the library.'),
  dict(id='trav',   name='Travertine',            blurb='Soft, pitted, honest stone. Interiors and courtyards alike.'),
+ dict(id='gran',   name='Granite',               blurb='Local Pakistani and imported granite — sourced on request through our vendor network.'),
  dict(id='terr',   name='Terrazzo',              blurb='Exposed terrazzo tiles by AFinishes — speckled, durable, endlessly combinable.'),
 ]
 
@@ -80,6 +81,44 @@ for _c in _TERR_CODES:
              f"Marble and stone aggregate set in a cement matrix, ground back and sealed. "
              f"Durable, repairable, and at home indoors or out. Catalogue swatch shown — "
              f"colour and aggregate confirmed by physical sample."))
+
+
+# ---- Granite range (Israr & Sons vendor catalogue; sourced on request) ----
+_GRAN = [
+ ('Jet Black','black','Pakistani','Floors, counters, monuments'),
+ ('Tropical Grey','grey','Pakistani','Floors, exteriors, stairs'),
+ ('Imperial White','white','Pakistani','Floors, counters, cladding'),
+ ('Thar Red','red','Pakistani','Feature floors, exteriors'),
+ ('China Pink','pink','Pakistani','Floors, stairs, landscaping'),
+ ('Black Galaxy','black','Imported','Kitchen counters, vanities'),
+ ('Tan Brown','brown','Imported','Kitchen counters, floors'),
+ ('Tiger Skin','gold','Imported','Counters, floors'),
+ ('Rosy Pink','pink','Imported','Floors, cladding'),
+ ('Blue Pearl','blue','Imported','Counters, feature walls'),
+ ('Silver Pearl','grey','Imported','Counters, vanities'),
+ ('Baltic Brown','brown','Imported','Counters, floors'),
+ ('Baltic Red','red','Imported','Counters, feature walls'),
+ ('Marinace Black','black','Imported','Statement counters, walls'),
+ ('Forest Black','black','Pakistani','Floors, counters'),
+ ('Ubatuba','green','Imported','Kitchen counters'),
+ ('Emerald Pearl','green','Imported','Counters, feature walls'),
+]
+# Paused pending visual check of cleaned vendor swatches — remove a name to go live.
+_GRAN_DISABLED = ['Forest Black','Ubatuba','Emerald Pearl']
+for _n,_fam,_org,_use in _GRAN:
+    if _n in _GRAN_DISABLED: continue
+    _slug=_n.lower().replace(' ','-')
+    MATERIALS.append(dict(
+        slug='granite-'+_slug, cat='gran',
+        name=_n, img='israr-granite-'+_slug,
+        stone='Granite', spec=f'{_org} · {_fam.capitalize()} family',
+        lot='ISR-GRN-'+''.join(w[0] for w in _n.split()).upper()+'-01',
+        fin='Polished · Flamed on request', thk='Confirm on enquiry', use=_use,
+        desc=f"{_org} granite, sourced on request through our vendor network — we hold "
+             f"relationships, not warehouses, so you get current stock at current prices. "
+             f"Igneous stone: acid-proof, scratch-hard, the working surface marble cannot be. "
+             f"Vendor catalogue swatch shown — colour and grain confirmed by physical sample."))
+
 
 WA = lambda t: f"https://wa.me/{CONFIG['wa']}?text=" + t.replace(' ','%20').replace('—','%E2%80%94').replace("'", '%27').replace('(','%28').replace(')','%29').replace(',','%2C').replace('?','%3F')
 GREET = WA("Hi ATStoneStudio — I'd like to talk about a project.")
@@ -179,7 +218,7 @@ marq = ''.join(f'<span>{n}</span>' for n in _seen)*2
 def cat_of(m): return m.get('cat','white')
 chips = '<button class="chip on" data-cat="all">All materials</button>' + ''.join(
   f'<button class="chip" data-cat="{c["id"]}">{c["name"]}</button>' for c in CATEGORIES
-) + '<button class="chip" data-cat="req">Granite · Engineered · More</button>'
+) + '<button class="chip" data-cat="req">Engineered · More</button>'
 
 def card(m):
     cname = next(c['name'] for c in CATEGORIES if c['id']==cat_of(m))
@@ -190,10 +229,10 @@ def card(m):
     <span class="slab-cta">View stone <svg class="icon"><use href="#i-ar"/></svg></span>
   </a>"""
 
-request_card = f"""<a class="slab req-card" data-cat="req" href="{WA('Hi ATStoneStudio — please send me the granite and engineered surface catalogues.')}" target="_blank" rel="noopener">
+request_card = f"""<a class="slab req-card" data-cat="req" href="{WA('Hi ATStoneStudio — please send me the engineered surface catalogues.')}" target="_blank" rel="noopener">
     <div class="req-in">
       <span class="micro" style="color:var(--ochre)">Also available</span>
-      <h3>Granite · Engineered surfaces &amp; more</h3>
+      <h3>Engineered surfaces &amp; more</h3>
       <p>Full vendor catalogues on request — hundreds of options we haven't photographed yet.</p>
       <span class="btn solid-gold sm" style="margin-top:18px"><svg class="icon"><use href="#i-wa"/></svg>Get the catalogues</span>
     </div>
