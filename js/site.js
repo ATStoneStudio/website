@@ -95,6 +95,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+/* v3.7: grid hover swap — lifestyle preview, loaded on demand, hover devices only */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.slab[data-hover]').forEach(a => {
+    a.addEventListener('mouseenter', () => {
+      if (a.dataset.hoverDone) return;
+      a.dataset.hoverDone = '1';
+      const fig = a.querySelector('figure');
+      if (!fig) return;
+      const img = new Image();
+      img.className = 'hovershot';
+      img.alt = '';
+      img.onload = () => {
+        fig.appendChild(img);
+        requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add('on')));
+      };
+      img.src = a.dataset.hover;
+    });
+  });
+});
+
 /* v3.5: mobile menu */
 document.addEventListener('DOMContentLoaded', () => {
   const burger = document.getElementById('burger');

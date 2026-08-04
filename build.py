@@ -142,15 +142,13 @@ def detail_images(m):
     Only images that actually exist in /img are included, so adding a new
     file (e.g. {img}-detail.jpg or {img}-insitu.jpg) and rebuilding is all
     it takes to grow a product's carousel."""
-    core = m['slug']
-    if m.get('cat') == 'gran':
-        core = core.replace('granite-', '', 1)
+    # Lifestyle (-insitu) leads when it exists: the hook first, the material
+    # verification second, the studio presentation last.
     cands = [
+        (m['img'] + '-insitu',  f"{m['name']} — installed interior application"),
         (m['img'] + '-large',   f"{m['name']} {m['stone'].lower()} slab, large view"),
         (m['img'] + '-detail',  f"{m['name']} — close-up of surface texture and veining"),
-        (m['img'] + '-insitu',  f"{m['name']} — installed interior application"),
-        (f"{m.get('cat','')}-{core}-lifestyle", f"{m['name']} shown in a finished interior"),
-        (m['img'] + '-studio',  f"{m['name']} {m['stone'].lower()} slab on studio backdrop"),
+        (m['img'] + '-studio',  f"{m['name']} {m['stone'].lower()} slab, studio view"),
     ]
     out = [(n, alt) for n, alt in cands if os.path.exists(f'{ROOT}/img/{n}.jpg')]
     return out or [(m['img'], f"{m['name']} {m['stone'].lower()} slab")]
@@ -242,9 +240,18 @@ chips = '<button class="chip on" data-cat="all">All materials</button>' + ''.joi
   f'<button class="chip" data-cat="{c["id"]}">{c["name"]}</button>' for c in CATEGORIES
 ) + '<button class="chip" data-cat="req">Engineered · More</button>'
 
+def hover_src(m):
+    """Lifestyle image URL for grid hover preview, if one exists."""
+    n = m['img'] + '-insitu'
+    if os.path.exists(f'{ROOT}/img/{n}.webp'): return f'/img/{n}.webp'
+    if os.path.exists(f'{ROOT}/img/{n}.jpg'):  return f'/img/{n}.jpg'
+    return None
+
 def card(m):
     cname = next(c['name'] for c in CATEGORIES if c['id']==cat_of(m))
-    return f"""<a class="slab" data-cat="{cat_of(m)}" href="/collection/{m['slug']}/">
+    hv = hover_src(m)
+    hattr = f' data-hover="{hv}"' if hv else ''
+    return f"""<a class="slab" data-cat="{cat_of(m)}"{hattr} href="/collection/{m['slug']}/">
     <span class="cat-tag">{cname}</span>
     <figure>{pic(m['img'], m['name']+' '+m['stone'].lower()+' slab')}</figure>
     <div class="slab-body"><h3>{m['name']}</h3><div class="spec">{m['stone']} · {m['spec']}</div><span class="lot">{m['lot']}</span></div>
@@ -370,7 +377,7 @@ for m in MATERIALS:
     same = [x for x in MATERIALS if x.get('cat')==m.get('cat') and x['slug']!=m['slug']]
     rest = [x for x in MATERIALS if x.get('cat')!=m.get('cat')]
     others = (same + rest)[:3]
-    rel = '\n'.join(f'''<a class="slab" href="/collection/{o['slug']}/">
+    rel = '\n'.join(f'''<a class="slab"{f' data-hover="{hover_src(o)}"' if hover_src(o) else ''} href="/collection/{o['slug']}/">
       <figure>{pic(o['img'], o['name']+' slab')}</figure>
       <div class="slab-body"><h3>{o['name']}</h3><div class="spec">{o['stone']} · {o['spec']}</div></div></a>''' for o in others)
     ld = json.dumps({"@context":"https://schema.org","@type":"Product","name":m['name']+' '+m['stone'],
