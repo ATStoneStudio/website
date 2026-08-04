@@ -71,6 +71,30 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
 });
 
+/* v3.6: product image carousel — arrows, dots, keyboard; swipe is native scroll-snap */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.carousel').forEach(car => {
+    const track = car.querySelector('.car-track');
+    const dots  = [...car.querySelectorAll('.car-dot')];
+    const n     = track.children.length;
+    if (n < 2) return;
+    const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go  = i => track.scrollTo({ left: (((i % n) + n) % n) * track.clientWidth, behavior: 'smooth' });
+    car.querySelector('.car-prev').addEventListener('click', () => go(idx() - 1));
+    car.querySelector('.car-next').addEventListener('click', () => go(idx() + 1));
+    dots.forEach(d => d.addEventListener('click', () => go(+d.dataset.i)));
+    car.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); go(idx() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+    });
+    let t;
+    track.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = setTimeout(() => dots.forEach((d, i) => d.classList.toggle('on', i === idx())), 60);
+    }, { passive: true });
+  });
+});
+
 /* v3.5: mobile menu */
 document.addEventListener('DOMContentLoaded', () => {
   const burger = document.getElementById('burger');

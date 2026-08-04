@@ -128,10 +128,32 @@ ICONS = """<svg style="display:none"><symbol id="i-wa" viewBox="0 0 24 24"><path
 
 def pic(img, alt, cls='', large=False, lazy=True):
     n = img + ('-large' if large else '')
-    return (f'<picture{f" class=\"{cls}\"" if cls else ""}>'
-            f'<source srcset="/img/{n}.webp" type="image/webp">'
-            f'<img src="/img/{n}.jpg" alt="{html.escape(alt)}"{" loading=\"lazy\"" if lazy else ""}>'
-            f'</picture>')
+    cls_attr  = ' class="%s"' % cls if cls else ''
+    lazy_attr = ' loading="lazy"' if lazy else ''
+    # Only emit the webp <source> when the file actually exists — a missing webp
+    # does NOT fall back to the jpg in <picture>, it just breaks the image.
+    webp = ('<source srcset="/img/%s.webp" type="image/webp">' % n
+            if os.path.exists(f'{ROOT}/img/{n}.webp') else '')
+    return ('<picture%s>%s<img src="/img/%s.jpg" alt="%s"%s></picture>'
+            % (cls_attr, webp, n, html.escape(alt), lazy_attr))
+
+def detail_images(m):
+    """Ordered image candidates for the product-detail carousel.
+    Only images that actually exist in /img are included, so adding a new
+    file (e.g. {img}-detail.jpg or {img}-insitu.jpg) and rebuilding is all
+    it takes to grow a product's carousel."""
+    core = m['slug']
+    if m.get('cat') == 'gran':
+        core = core.replace('granite-', '', 1)
+    cands = [
+        (m['img'] + '-large',   f"{m['name']} {m['stone'].lower()} slab, large view"),
+        (m['img'] + '-detail',  f"{m['name']} — close-up of surface texture and veining"),
+        (m['img'] + '-insitu',  f"{m['name']} — installed interior application"),
+        (f"{m.get('cat','')}-{core}-lifestyle", f"{m['name']} shown in a finished interior"),
+        (m['img'] + '-studio',  f"{m['name']} {m['stone'].lower()} slab on studio backdrop"),
+    ]
+    out = [(n, alt) for n, alt in cands if os.path.exists(f'{ROOT}/img/{n}.jpg')]
+    return out or [(m['img'], f"{m['name']} {m['stone'].lower()} slab")]
 
 def shell(title, desc, body, canon, extra_head='', og_img=None, preload=None):
     return f"""<!DOCTYPE html>
@@ -354,11 +376,27 @@ for m in MATERIALS:
     ld = json.dumps({"@context":"https://schema.org","@type":"Product","name":m['name']+' '+m['stone'],
       "description":m['desc'],"sku":m['lot'],"image":f"{CONFIG['domain']}/img/{m['img']}-large.jpg",
       "brand":{"@type":"Brand","name":"ATStoneStudio"}})
+    imgs = detail_images(m)
+    if len(imgs) > 1:
+        slides = ''.join(
+            f'<figure class="car-slide">{pic(n, alt, "", False, i > 0)}</figure>'
+            for i, (n, alt) in enumerate(imgs))
+        dots = ''.join(
+            f'<button class="car-dot{" on" if i == 0 else ""}" data-i="{i}" '
+            f'aria-label="Image {i+1} of {len(imgs)}"></button>' for i in range(len(imgs)))
+        media = f'''<div class="carousel rev in" tabindex="0" aria-roledescription="carousel" aria-label="{html.escape(m['name'])} images">
+      <div class="car-track">{slides}</div>
+      <button class="car-btn car-prev" aria-label="Previous image"><svg class="icon"><use href="#i-ar"/></svg></button>
+      <button class="car-btn car-next" aria-label="Next image"><svg class="icon"><use href="#i-ar"/></svg></button>
+      <div class="car-dots">{dots}</div>
+    </div>'''
+    else:
+        media = f'<figure class="rev in">{pic(imgs[0][0], imgs[0][1], "", False, False)}</figure>'
     body = f"""
 <main class="wrap detail">
   <div class="crumb micro"><a href="/">Home</a> / <a href="/#collection">Collection</a> / {m['name']}</div>
   <div class="detail-grid">
-    <figure class="rev in">{pic(m['img']+'-studio', m['name']+' '+m['stone'].lower()+' slab on studio backdrop', '', False, False)}</figure>
+    {media}
     <div class="rev in">
       <span class="micro">{m['stone']}</span>
       <h1 class="dname">{m['name']}</h1>
@@ -388,7 +426,7 @@ for m in MATERIALS:
       body, f"{CONFIG['domain']}/collection/{m['slug']}/",
       extra_head=f'<script type="application/ld+json">{ld}</script>', og_img=f"{CONFIG['domain']}/img/{m['img']}-large.jpg"))
 
-
+     
 # ---------------- collection listing pages ----------------
 def listing_page(cat_id, path, title, blurb):
     items = [m for m in MATERIALS if cat_id is None or m.get('cat')==cat_id]

@@ -480,3 +480,29 @@ nav.solid{border-bottom-color:rgba(200,155,60,.35)}
   .stats .stat{padding:28px 22px}
   .dname{font-size:clamp(2rem,9vw,2.8rem)}
 }
+
+/* ============ v3.6 — product detail image carousel ============ */
+/* Native scroll-snap does the sliding, so swipe works on touch for free;
+   JS only drives the arrows/dots and keeps them in sync. */
+.carousel{position:relative;overflow:hidden;background:var(--ink-2);outline-offset:-2px}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.car-track::-webkit-scrollbar{display:none}
+.car-slide{flex:0 0 100%;aspect-ratio:3/2;overflow:hidden;margin:0;
+  scroll-snap-align:start;scroll-snap-stop:always;background:var(--ink-2)}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+  width:46px;height:46px;display:grid;place-items:center;cursor:pointer;
+  background:rgba(16,18,22,.55);backdrop-filter:blur(8px);
+  border:1px solid rgba(239,236,230,.28);color:var(--paper);
+  opacity:0;transition:.35s var(--ease)}
+.car-prev{left:14px}.car-prev .icon{transform:rotate(180deg)}
+.car-next{right:14px}
+.carousel:hover .car-btn,.carousel:focus-within .car-btn{opacity:1}
+.car-btn:hover{background:var(--grad-gold);color:#14110A;border-color:transparent}
+.car-dots{position:absolute;left:0;right:0;bottom:14px;z-index:4;
+  display:flex;gap:9px;justify-content:center;pointer-events:none}
+.car-dot{width:9px;height:9px;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;
+  border:1px solid rgba(239,236,230,.55);background:rgba(16,18,22,.45);transition:.3s var(--ease)}
+.car-dot.on{background:var(--grad-gold);border-color:transparent;transform:scale(1.15)}
+@media(hover:none){.car-btn{opacity:1}}  /* touch devices: arrows always visible */
+@media(max-width:560px){.car-btn{width:38px;height:38px}.car-prev{left:8px}.car-next{right:8px}}
