@@ -6,3 +6,5 @@ DEPLOY.md
 .github/
 .git/
 .DS_Store
+_to_delete/
+make_studio.py
